@@ -22,6 +22,10 @@ These estimates apply as n grows for each fixed base. In hexadecimal the fixed-p
 
 A separate test samples 4.27 × 10¹⁰ uniform random strings and iterates the Kaprekar map itself, without using the lemma or the Gaussian law. The predicted exponents and coefficients agree to within 0.4% in bases 6, 8, 10 and 16, and to within 2% in bases 12 and 14. The leading term applies only from about n = 2000 in decimal and n = 5000 in bases 14 and 16. Below those widths shorter periods are much more frequent: +42% in decimal at n = 1000. All of the excess comes from inputs where the lemma's dynamics break down. Section 6 of the paper gives the details.
 
+## Dynamics on the breakdown event
+
+Section 7 of the paper describes what happens on those inputs. After one step the histogram is symmetric, apart from z extra copies of the largest digit. The next step is then given exactly by the overlaps of the digit blocks with a copy shifted by z. When some pair count is at most z, this overlap clips it up toward z at its neighbours' expense. Counts clipped to the same value become equal, which is why fixed points are so much more common there. The probability of breakdown decays like exp(−n I_B), with I_B computed exactly by convex programming: 1/I_B ≈ 618 digits in decimal and 1758 in hexadecimal. The fitted decay rates agree to within 0.6% in bases 6, 8 and 10. In decimal, the extra fixed points decay about 60-fold for each further thousand digits, matching the computed route at rate 0.004114.
+
 ## Verify the results
 
 Use Python 3.12 on Linux. From the repository root run
@@ -51,6 +55,13 @@ To recompute the direct simulation, run the following from experiments. `sweep.p
 python sweep.py
 python table.py > direct-summary.csv
 python fit.py
+~~~
+
+For the breakdown analysis, run the following from experiments. `ldp.py` computes I_B, `ldp_hit.py` searches for the cheapest route to a shorter period (the search is not convex, so its results are upper bounds), and `fluid.py` holds the overlap formula, which `check_direct.py` tests. The scans in mechanism-scan.txt and mechanism-scan2.txt come from `mechanism.py` at the widths listed there.
+
+~~~sh
+python ldp.py > ldp.txt
+python ldp_hit.py 10 300
 ~~~
 
 To recompute the coefficients, run the following from experiments in a working copy. These commands overwrite generated files, use up to seven worker processes and may require several GB of memory.

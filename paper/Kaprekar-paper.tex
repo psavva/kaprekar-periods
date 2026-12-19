@@ -30,7 +30,10 @@ one half, although different periods supply their leading terms.
 A direct simulation of $4.27\times10^{10}$ random strings in bases 6 to
 16 reproduces the predicted exponents and coefficients. It also shows
 that the asymptotic regime starts only at widths of a few thousand
-digits, for a reason the simulation identifies.
+digits. Below that range, inputs whose first output has some pair count at
+most the excess of the largest digit are clipped toward equal counts,
+which makes fixed points far more likely. We describe this mechanism
+exactly and compute its large-deviation rate.
 \end{abstract}
 \section{The question}
 For a string of $n$ digits let $K$ subtract the ascending arrangement from
@@ -320,8 +323,96 @@ a transient of about seven steps before reaching a fixed point. Central
 inputs avoid $\mathcal B$, so $\Pr(\mathcal B)$ is exponentially small as
 $n\to\infty$. At these widths, however, it is several percent in decimal and over a quarter in hexadecimal
 at $n=1000$. The leading term should therefore not be applied below about
-$n=2000$ in decimal and $n=5000$ in bases 14 and 16. An explicit
-description of the dynamics on $\mathcal B$ remains open.
+$n=2000$ in decimal and $n=5000$ in bases 14 and 16.
+Section~\ref{breakdown} describes the dynamics on $\mathcal B$.
+
+\newpage
+\section{Dynamics on the breakdown event}\label{breakdown}
+\paragraph{Symmetric states.}
+After one step nearly every input, including nearly every input in
+$\mathcal B$, has a symmetric histogram. It has $c_j$ copies of each of the
+digits $j$ and $M-j$ for $0\le j<m$, plus $z$ further copies of $M$. Let
+$D$ be the descending arrangement of the symmetric part, of length $2C$
+with $C=\sum_j c_j$, and let $I_d$ be its block of digit $d$. The descending
+string is $M^zD$ and by symmetry the ascending one is $(M-D)M^z$. Column
+$p$ therefore has difference $D(p)$ for $p<z$, then $D(p)+D(p-z)-M$ for
+$z\le p<2C$, then $D(p-z)-M$. A positive difference $v$ gives digit $v$
+and any other gives $v+M$, apart from the column where borrowing starts
+and the last column, whose changes cancel as in the lemma. The next
+histogram is therefore a sum of overlaps $|I_d\cap(I_{d'}+z)|$ of the
+block partition with its own translate by $z$.
+
+This overlap formula agrees exactly with the step in every even base from
+6 to 36, at width $10^{12}$ and at small widths. The only exceptions are
+states in which $z$ equals a distance between two block boundaries, where
+it is off by at most two digits. Two consequences follow directly. For
+$z\le 2C-c_0$ the number of zeros is unchanged, and $z$ is unchanged
+exactly when $z\le c_{m-1}$. When $z$ is below every $c_j$, each block overlaps only
+itself and its neighbours, which gives the doubling permutation of the
+lemma. At finite width the output can be asymmetric by a few digits, so
+these counts can drift by a few digits per step.
+
+\paragraph{Clipping.}
+On $\mathcal B$ some pair count is at most $z$. Its block is shorter than
+the translation, so its columns meet neighbouring blocks and it gains
+digits at their expense. A pair count below $z$ is raised to at least $z$
+while others fall, with the total preserved. Repeated steps reach a state
+in which every pair count is at least $z$. Of 3000 random decimal
+symmetric states, 2959 did so within seven steps; the rest had not done so
+after 200. From that state on, the lemma's permutation applies. Counts
+clipped to the same value $z$ are equal, so a trajectory whose clipping
+reaches every label of an orbit of $P^t$ has period dividing $t$ without
+any fine tuning at scale $n$. This explains why $\Pr(T\mid t)$ is so much
+larger on $\mathcal B$ than off it.
+A decimal example at $n=1000$ has pair counts
+$(c_1,c_2,c_3,c_4)=(45,160,78,99)$ and $z=94$ after one step. Six further
+steps reach $(96,96,97,96)$ with $z=94$, while the number of zeros drifts
+from 71 to 68. Labels 1, 2 and 4 are then equal, and the string is a fixed
+point.
+
+\paragraph{Rates.}
+In digit fractions $q=N/n$ the event $\mathcal B$ becomes
+$\min_ig_i(q)\le z(q)$. With the signs of the $w_j$ fixed, every term is
+linear in $q$. By Cramér's theorem for the multinomial,
+$\Pr(\mathcal B)=e^{-nI_B+o(n)}$ with $I_B$ the least relative entropy
+$\sum_j q_j\log(Bq_j)$ on that set. This is a convex program for each sign
+pattern and binding index, which we solve exactly.
+\begin{center}
+\small
+\begin{tabular}{rrrrr}\toprule
+$B$&$I_B$&$1/(I_BB^2)$&Fitted rate&Widths\\\midrule
+6&0.005623&4.94&$0.005646\pm0.000017$&300--1500\\
+8&0.002732&5.72&$0.002744\pm0.000006$&500--3000\\
+10&0.001618&6.18&$0.001627\pm0.000003$&1000--5000\\
+12&0.001070&6.49&&\\
+14&0.000761&6.71&&\\
+16&0.000569&6.87&$0.000590\pm0.000001$&1000--8000\\\bottomrule
+\end{tabular}\\[4pt]
+Fits of $\log\Pr(\mathcal B)$ to $a+b\log n-In$ over
+$1.28\times10^8$ samples per width.
+\end{center}
+The fitted rates agree with $I_B$ to within $0.6\%$ in bases 6, 8 and 10
+and $3.6\%$ in base 16, whose widths are still close to the pre-asymptotic
+range. The fitted prefactor is close to $n^{-0.35}$. The minimiser is a
+tilt with the lower half of the digits slightly more frequent than the
+upper half, or the reverse. This tilt raises $z$ and lowers $g_{m-1}$, the
+count that becomes label 1, until they meet between $0.53\mu$ and
+$0.61\mu$, decreasing with $B$.
+
+Reaching a shorter period through $\mathcal B$ costs more, because the
+clipping must reach every label of an orbit. In decimal the cheapest such
+route we found is again a pure tilt, with frequencies $1.090/B$ on the
+lower half and about $0.90/B$ on the upper half. Four clipping steps take
+labels 1, 2 and 4 exactly to $z$. Its rate is
+$0.004114\approx2.54\,I_B$. The decay of $\Pr(T=1,\mathcal B)$ between
+$n=1000$ and $2000$ gives $0.00405$ and $0.00407$, so the excess shrinks
+by a factor of about 60 for each further thousand digits. The constraint
+set is not convex, so this computed rate is an upper bound. Repeated
+searches reproduce it in decimal and give $0.01006$ in base 6. In bases 8
+and 16 the searches did not settle, and the observed local rates are still
+decreasing: from $0.0070$ to $0.0062$ in base 8 for $n$ between 500 and
+1250. A proof that the decimal route is optimal, and the minimal routes in
+other bases, remain open.
 
 \newpage
 \section*{Contributions and research provenance}
@@ -366,7 +457,10 @@ Section~\ref{direct} on 19 December 2026 (Cyprus local date), after
 Savva asked it to continue the investigation. It proposed the test,
 wrote the histogram step, simulation and analysis code, ran the
 computations, interpreted the results and drafted the section and the
-corresponding abstract sentence.
+corresponding abstract sentence. In the same session it derived and
+checked the overlap formula, the clipping description and the
+large-deviation rates in Section~\ref{breakdown}, and drafted that
+section.
 
 The exact model snapshots for earlier exchanges, per-turn thinking levels,
 sampling parameters and individual exploratory timestamps could not be
