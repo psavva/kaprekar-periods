@@ -1,5 +1,6 @@
 """Check the simulation kernels: brute-force string subtraction vs kstep.py vs
-kstep.c (ckstep.py), for bases 2 to 36 and degenerate inputs. Fixed seed.
+kstep.c (ckstep.py), for bases 2 to 36 and degenerate inputs. Fixed seed;
+inputs use integer operations only, so the output is platform independent.
 Build first: cc -O2 -shared -fPIC -o libkstep.so kstep.c"""
 import numpy as np
 import kstep, ckstep
@@ -20,10 +21,14 @@ rng = np.random.default_rng(20261219)
 nsteps = nper = 0
 for B in range(2, 37):
     for _ in range(300):
+        # integer-only generation, so inputs are identical on every platform
         kind = rng.integers(4)
-        if kind == 0: N = rng.multinomial(rng.integers(1, 600), np.ones(B) / B)
+        if kind == 0: N = np.bincount(rng.integers(0, B, rng.integers(1, 600)), minlength=B)
         elif kind == 1: N = rng.integers(0, 4, B)
-        elif kind == 2: N = rng.multinomial(rng.integers(1, 2000), rng.dirichlet(np.ones(B) * 0.3))
+        elif kind == 2:  # skewed: minimum of k uniform digits, randomly relabelled
+            n, k = rng.integers(1, 2000), rng.integers(2, 5)
+            dig = rng.integers(0, B, (k, n)).min(0)
+            N = np.bincount(rng.permutation(B)[dig], minlength=B)
         else:
             N = np.zeros(B, int); N[rng.choice(B, rng.integers(1, 3), replace=False)] = rng.integers(1, 9)
         if N.sum() == 0: continue

@@ -45,7 +45,7 @@ cc -O2 -shared -fPIC -o libkstep.so kstep.c
 python check_direct.py > /tmp/kaprekar-kernels.txt && diff check_direct.txt /tmp/kaprekar-kernels.txt
 ~~~
 
-To recompute the direct simulation, run the following from experiments. `sweep.py` draws about 4 × 10¹⁰ samples with 16 worker processes and took roughly 45 minutes on an 18-core machine. It skips rows already in direct.csv, so delete that file first to start again. `table.py` and `fit.py` summarise the results. `mechanism.py BASE N SAMPLES` gives the decomposition behind mechanism.txt, which used `10 1000 128000000`, `10 2000 640000000`, `16 1000 128000000`, `16 3000 1280000000`, `14 2000 1280000000` and `14 5000 1280000000`. The seeds are fixed. Counts from direct.py should reproduce exactly with the pinned NumPy.
+To recompute the direct simulation, run the following from experiments. `sweep.py` draws about 4 × 10¹⁰ samples with 16 worker processes and took roughly 45 minutes on an 18-core machine. It skips rows already in direct.csv, so delete that file first to start again. `table.py` and `fit.py` summarise the results. `mechanism.py BASE N SAMPLES` gives the decomposition behind mechanism.txt, which used `10 1000 128000000`, `10 2000 640000000`, `16 1000 128000000`, `16 3000 1280000000`, `14 2000 1280000000` and `14 5000 1280000000`. The seeds are fixed. Counts from direct.py reproduce exactly on the same platform with the pinned NumPy. Multinomial sampling uses floating-point functions, so counts on other platforms may differ by sampling noise.
 
 ~~~sh
 python sweep.py
