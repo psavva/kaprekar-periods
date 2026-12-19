@@ -18,6 +18,10 @@ For fixed even base B ≥ 6, the typical period is the least positive k such tha
 
 These estimates apply as n grows for each fixed base. In hexadecimal the fixed-point probability itself is of order 1/n². No exact identity between the decimal and hexadecimal constants is claimed.
 
+## Direct simulation
+
+A separate test samples 4.27 × 10¹⁰ uniform random strings and iterates the Kaprekar map itself, without using the lemma or the Gaussian law. The predicted exponents and coefficients agree to within 0.4% in bases 6, 8, 10 and 16, and to within 2% in bases 12 and 14. The leading term applies only from about n = 2000 in decimal and n = 5000 in bases 14 and 16. Below those widths shorter periods are much more frequent: +42% in decimal at n = 1000. All of the excess comes from inputs where the lemma's dynamics break down. Section 6 of the paper gives the details.
+
 ## Verify the results
 
 Use Python 3.12 on Linux. From the repository root run
@@ -33,6 +37,21 @@ python stress.py > /tmp/kaprekar-stress.txt && diff stress.txt /tmp/kaprekar-str
 ~~~
 
 Both commands should produce empty diffs. The first checks 8,000 nearly balanced histograms by direct subtraction. The second reports the base, sample count, number outside the sufficient condition and failures outside it. Both use fixed seeds. Run without Python optimization so assertions stay active.
+
+To check the direct-simulation kernels against subtraction of expanded strings, run the following from experiments. A C compiler is required.
+
+~~~sh
+cc -O2 -shared -fPIC -o libkstep.so kstep.c
+python check_direct.py > /tmp/kaprekar-kernels.txt && diff check_direct.txt /tmp/kaprekar-kernels.txt
+~~~
+
+To recompute the direct simulation, run the following from experiments. `sweep.py` draws about 4 × 10¹⁰ samples with 16 worker processes and took roughly 45 minutes on an 18-core machine. It skips rows already in direct.csv, so delete that file first to start again. `table.py` and `fit.py` summarise the results. `mechanism.py BASE N SAMPLES` gives the decomposition behind mechanism.txt, which used `10 1000 128000000`, `10 2000 640000000`, `16 1000 128000000`, `16 3000 1280000000`, `14 2000 1280000000` and `14 5000 1280000000`. The seeds are fixed. Counts from direct.py should reproduce exactly with the pinned NumPy.
+
+~~~sh
+python sweep.py
+python table.py > direct-summary.csv
+python fit.py
+~~~
 
 To recompute the coefficients, run the following from experiments in a working copy. These commands overwrite generated files, use up to seven worker processes and may require several GB of memory.
 
@@ -59,4 +78,4 @@ latexmk -pdf Kaprekar-paper.tex
 
 Please open an issue for a counterexample, a relevant prior result or a numerical discrepancy. Include base, width and digit counts for examples. The key proof checks are the unit lattice at odd widths and the error estimate across the folds of the Gaussian integral. See Kay and Downes-Ward [on even bases](https://arxiv.org/abs/2408.12257) for the underlying cycle classification.
 
-OpenAI ChatGPT contributed to proof development, computations, code and writing. The draft awaits independent mathematical review. No priority claim is made.
+OpenAI ChatGPT contributed to proof development, computations, code and writing. Anthropic Claude Code (Claude Opus 5.5) contributed the direct simulation. The draft awaits independent mathematical review. No priority claim is made.

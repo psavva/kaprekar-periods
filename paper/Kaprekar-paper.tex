@@ -27,6 +27,10 @@ Gaussian random walk. The probability of a period shorter than the typical
 period is asymptotic to a positive constant times $1/n$ exactly in bases
 8, 10 and 16. The coefficients in bases 10 and 16 are numerically close to
 one half, although different periods supply their leading terms.
+A direct simulation of $4.27\times10^{10}$ random strings in bases 6 to
+16 reproduces the predicted exponents and coefficients. It also shows
+that the asymptotic regime starts only at widths of a few thousand
+digits, for a reason the simulation identifies.
 \end{abstract}
 \section{The question}
 For a string of $n$ digits let $K$ subtract the ascending arrangement from
@@ -241,8 +245,83 @@ scrambles of $2^{16}$ points. Replicate errors measure numerical variation
 only. They give no bound on finite-width corrections. The accompanying
 code checks 500 near-balanced histograms per base against direct subtraction
 and records all 32 proper-divisor cases. These checks cover the structural
-reduction. Independent review of the local probability argument and a
+reduction. Section~\ref{direct} tests the full probability statement
+directly. Independent review of the local probability argument and a
 broader literature comparison remain open.
+
+\newpage
+\section{Direct simulation}\label{direct}
+The checks above test the reduction and the Gaussian integral separately.
+To test the theorem as a whole we sampled uniform strings and iterated $K$
+itself. A step depends only on the histogram and can be computed from it
+in $O(B)$ operations at any width. The descending and ascending
+arrangements are constant on at most $2B$ column blocks, the column
+differences do not increase from left to right, and borrowing affects
+exactly the columns from the last positive difference to the next-to-last
+column. We draw a multinomial histogram, iterate this exact step and read
+off the eventual period of the histogram sequence, which equals that of
+the strings. The step agrees with subtraction of expanded strings in every
+base from 2 to 36, including degenerate inputs. Neither the lemma nor the
+Gaussian law is used.
+
+\begin{center}
+\small
+\begin{tabular}{rrlrrrr}\toprule
+$B$&$t$&Law&Widths $n$&Samples&Events&$n^{d_t/2}\Pr(T\mid t)/D_{B,t}$\\\midrule
+6&1&$n^{-1/2}$&$10^3$--$10^6$&$4.0\times10^{8}$&2\,270\,269&$1.0024\pm0.0007$\\
+8&1&$n^{-1}$&2000--30000&$1.0\times10^{10}$&659\,163&$1.0018\pm0.0012$\\
+10&1&$n^{-1}$&3000--30000&$9.0\times10^{9}$&535\,141&$1.0037\pm0.0014$\\
+12&1&$n^{-2}$&1000--1500&$6.0\times10^{9}$&2\,391&$1.017\pm0.021$\\
+14&3&$n^{-3/2}$&5000&$4.0\times10^{9}$&4\,604&$1.018\pm0.015$\\
+16&2&$n^{-1}$&5000--30000&$8.0\times10^{9}$&366\,998&$1.0003\pm0.0017$\\\bottomrule
+\end{tabular}\\[4pt]
+Inverse-variance weighted ratios over the stated widths, with binomial
+standard errors.
+\end{center}
+Every tested exponent and coefficient agrees with the theorem, to within
+0.4\% in bases 6, 8, 10 and 16. The remaining positive bias comes mostly
+from the narrowest included widths. The hexadecimal fixed point also
+follows its $n^{-2}$ law: $n^2\Pr(T=1)$ is $0.73\pm0.08$ at $n=3000$
+and $0.71\pm0.09$ at $n=5000$, against $D_{16,1}=0.7047$. The simulation
+resolves coefficients to about $0.15\%$. It cannot separate the decimal
+and hexadecimal constants from one half.
+
+\paragraph{Moderate widths.}
+Below these widths the shorter periods are much more frequent than the
+leading term predicts. At $n=1000$, $n\Pr(T\mid t)$ is $0.711$ in
+decimal and $0.745$ in hexadecimal, and $n^{3/2}\Pr(T\mid3)$ is $23.1$ in
+base 14. Base 14 also shows periods from 50 to over 1000 that do not
+divide $L$, with probability $1.7\times10^{-3}$ at $n=1000$,
+$1.6\times10^{-4}$ at $n=2000$ and $8\times10^{-8}$ at $n=5000$.
+In decimal the excess falls from $42\%$ at $n=1000$ to $2\%$ at
+$n=2000$, far faster than an $n^{-1/2}$ correction.
+
+Let $\mathcal B$ be the event that the lemma's formula for the first output fails,
+or that some $g_i$ with $0\le i<m$ does not exceed $z$, so that $z$ need
+not be preserved. Off $\mathcal B$ the dynamics are those of the lemma from the first
+step. Splitting the simulation by $\mathcal B$ separates the two effects.
+\begin{center}
+\small
+\begin{tabular}{rrrrrr}\toprule
+$B$&$n$&Off $\mathcal B$&On $\mathcal B$&$D_{B,t}$&$\Pr(\mathcal B)$\\\midrule
+10&1000&$0.5020\pm0.0020$&0.2088&0.4998&0.065\\
+10&2000&$0.5009\pm0.0013$&0.0069&0.4998&0.010\\
+16&1000&$0.5029\pm0.0020$&0.2408&0.5003&0.273\\
+16&3000&$0.5030\pm0.0011$&0.0115&0.5003&0.059\\
+14&2000&$0.3932\pm0.0052$&5.2546&0.3996&0.073\\
+14&5000&$0.4066\pm0.0106$&0.0099&0.3996&0.005\\\bottomrule
+\end{tabular}\\[4pt]
+Contributions to $n^{d_t/2}\Pr(T\mid t)$ from $1.28\times10^8$ to
+$1.28\times10^9$ samples per row.
+\end{center}
+Off $\mathcal B$ the scaled probability matches $D_{B,t}$ already at $n=1000$.
+All of the excess lies in $\mathcal B$, where trajectories typically pass through
+a transient of about seven steps before reaching a fixed point. Central
+inputs avoid $\mathcal B$, so $\Pr(\mathcal B)$ is exponentially small as
+$n\to\infty$. At these widths, however, it is several percent in decimal and over a quarter in hexadecimal
+at $n=1000$. The leading term should therefore not be applied below about
+$n=2000$ in decimal and $n=5000$ in bases 14 and 16. An explicit
+description of the dynamics on $\mathcal B$ remains open.
 
 \newpage
 \section*{Contributions and research provenance}
@@ -280,6 +359,14 @@ numerical calculations, assisted interpretation and drafted this paper.
 The manuscript and repository were assembled on 19 December 2026
 (Cyprus local date) using OpenAI Codex based on GPT-6 in ChatGPT Work Mode.
 The even-base and duality notes bear the same date.
+
+Anthropic Claude Code, running Claude Opus 5.5 (model identifier
+claude-opus-5-5), contributed the direct simulation in
+Section~\ref{direct} on 19 December 2026 (Cyprus local date), after
+Savva asked it to continue the investigation. It proposed the test,
+wrote the histogram step, simulation and analysis code, ran the
+computations, interpreted the results and drafted the section and the
+corresponding abstract sentence.
 
 The exact model snapshots for earlier exchanges, per-turn thinking levels,
 sampling parameters and individual exploratory timestamps could not be

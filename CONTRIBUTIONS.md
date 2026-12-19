@@ -10,6 +10,7 @@
 4. Test all 90 ordered single-digit substitutions and extend the perturbations to two through five simultaneous changes and larger counts. Seek a fixed-point probability and a threshold for repetitions.
 5. Seek an exact explanation for the observed substitution coefficient near 0.22493. Remove the balanced-start assumption, ask why the random decimal coefficient is close to one half and investigate a geometric interpretation.
 6. Extend the coefficient question to every even base from 6 to 36 and ask whether decimal and hexadecimal share a deeper geometric duality.
+7. Continue the investigation after the first draft (19 December 2026). The direct-simulation test that followed was proposed by the AI assistant; see the log below.
 
 These describe the development of the questions. This repository focuses on the even-base random-input problem. It does not contain every earlier experiment. The geometric duality remains a question.
 
@@ -26,5 +27,11 @@ These describe the development of the questions. This repository focuses on the 
 | Tools | Web retrieval for literature and publication policies, Python for numerical analysis, shell tools and LaTeX for assembly. No additional agents were delegated work during manuscript assembly. |
 | Mathematical and computational assistance | ChatGPT developed proposed derivations, including the histogram reduction, lattice argument, Gaussian coefficient and rank classification. It generated code, performed calculations, interpreted numerical results, drafted text and prepared repository files. |
 | Review | The manuscript awaits independent human verification. AI is not an author. No human sign-off or journal endorsement is implied. |
+
+### Later changes
+
+| Date | Provider, interface and model | Contribution | Affected files |
+| --- | --- | --- | --- |
+| 19 December 2026 (Cyprus local date) | Anthropic, Claude Code CLI, Claude Opus 5.5 (model identifier claude-opus-5-5). Reasoning effort and sampling settings not recorded. | Savva asked for the research to continue and for TeX to be installed. Claude proposed the direct-simulation test of the whole theorem, wrote the exact histogram step (Python and C), the simulation, kernel check and analysis code, and ran about 4.3 × 10¹⁰ samples. It found and diagnosed the moderate-width excess, drafted Section 6, the new abstract sentence and the AI-use paragraph, and updated the README, CI and this log. No subagents were used. The manuscript still awaits independent human review. | experiments/kstep.py, kstep.c, ckstep.py, direct.py, sweep.py, show.py, fit.py, table.py, mechanism.py, check_direct.py and their outputs direct.csv, direct-summary.csv, mechanism.txt, check_direct.txt; paper/Kaprekar-paper.tex and .pdf; README.md; CONTRIBUTIONS.md; .github/workflows/checks.yml; .gitignore |
 
 The author should reconcile this log with any available session exports before journal submission. Add only settings supported by those records. Record later changes by date, model and affected file. Please keep private chat histories and account metadata out of the public repository.
