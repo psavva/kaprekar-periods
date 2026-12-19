@@ -17,3 +17,6 @@ jobs:
           diff -u validated.txt actual.txt
           python stress.py > boundary.txt
           diff -u stress.txt boundary.txt
+          cc -O2 -shared -fPIC -o libkstep.so kstep.c
+          python check_direct.py > kernels.txt
+          diff -u check_direct.txt kernels.txt

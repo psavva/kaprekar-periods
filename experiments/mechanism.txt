@@ -1,0 +1,6 @@
+B=10 n=1000 samples=1.28e+08 t=1: n^1P(hit, not F) = 0.5020 +- 0.0020  n^1P(hit, F) = 0.2088  P(F) = 6.459e-02  P(hit | F) = 3.232e-03
+B=10 n=2000 samples=6.40e+08 t=1: n^1P(hit, not F) = 0.5009 +- 0.0013  n^1P(hit, F) = 0.0069  P(F) = 9.900e-03  P(hit | F) = 3.510e-04
+B=16 n=1000 samples=1.28e+08 t=2: n^1P(hit, not F) = 0.5029 +- 0.0020  n^1P(hit, F) = 0.2408  P(F) = 2.729e-01  P(hit | F) = 8.823e-04
+B=16 n=3000 samples=1.28e+09 t=2: n^1P(hit, not F) = 0.5030 +- 0.0011  n^1P(hit, F) = 0.0115  P(F) = 5.890e-02  P(hit | F) = 6.497e-05
+B=14 n=2000 samples=1.28e+09 t=3: n^1.5P(hit, not F) = 0.3932 +- 0.0052  n^1.5P(hit, F) = 5.2546  P(F) = 7.349e-02  P(hit | F) = 7.994e-04
+B=14 n=5000 samples=1.28e+09 t=3: n^1.5P(hit, not F) = 0.4066 +- 0.0106  n^1.5P(hit, F) = 0.0099  P(F) = 5.202e-03  P(hit | F) = 5.407e-06
