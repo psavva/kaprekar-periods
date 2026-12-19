@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "Please cite this research draft and the specific repository revision used. See CONTRIBUTIONS.md for roles and AI use."
+title: "Period probabilities for random Kaprekar inputs in even bases"
+authors:
+  - family-names: Savva
+    given-names: Panayiotis
+version: "0.1.0-draft"

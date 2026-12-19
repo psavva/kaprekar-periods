@@ -1,0 +1,299 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}\lhead{\small Kaprekar periods in even bases}\rhead{\small Research draft \enspace / \enspace psavva}\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+\title{Period probabilities for random Kaprekar inputs\\ in even bases}
+\author{Panayiotis Savva}
+\date{Research draft, 19 December 2026 \quad $\cdot$ \quad Awaiting independent review}
+\begin{document}
+\maketitle
+\begin{abstract}
+How often does a random long decimal string reach a fixed point under repeated
+sorting and subtraction? We study this question for each fixed even base
+$B\ge6$. With exponentially high probability the first subtraction produces
+a histogram whose subsequent evolution permutes complementary digit counts.
+For each divisor of the order of this permutation, we derive a probability
+asymptotic from the rank of the corresponding equality constraints. The
+leading coefficient is an expectation involving the absolute values of a
+Gaussian random walk. The probability of a period shorter than the typical
+period is asymptotic to a positive constant times $1/n$ exactly in bases
+8, 10 and 16. The coefficients in bases 10 and 16 are numerically close to
+one half, although different periods supply their leading terms.
+\end{abstract}
+\section{The question}
+For a string of $n$ digits let $K$ subtract the ascending arrangement from
+the descending arrangement, padding the result to width $n$. Let $T$ be
+the least eventual period under $K$. For example, the first two decimal
+steps from $0123456789$ give $9753086421$ twice. Permuting the starting
+digits leaves the entire trajectory after the first step unchanged.
+
+Kay and Downes-Ward \cite{kay} describe the modular structure of symmetric
+and almost-symmetric cycles in even bases. Dahl \cite{dahl} studies the
+distribution of trajectories at small widths. Our question concerns the
+probability of a period when each starting string has equal weight.
+A histogram $(N_j)$ then carries weight $n! B^{-n}/\prod_j N_j!$.
+Counting the cycles alone cannot determine these probabilities.
+
+Fix $B=2m\ge6$ and put $M=B-1$. The permutation
+\[
+ P(i)=\min(2i,M-2i),\qquad 0\le i<m,
+\]
+is multiplication by two modulo $M$ with opposite residues identified.
+Since $M$ is odd, doubling is invertible. The orbit of 1 has length
+$L=\min\{k>0:2^k\equiv\pm1\pmod M\}$, and $P^L$ fixes every label.
+For $t\mid L$ let $\mathcal O_t$ consist of the orbits of $P^t$ on
+$\{1,\ldots,m-1\}$. Define $d_t=\sum_{O\in\mathcal O_t}(|O|-1)$
+and let $\Pi_t$ subtract each orbit's mean from its entries.
+
+\newpage
+\section{Period law and reduction to counts}
+Let $S_i=\sum_{j=1}^i Z_j$ for independent standard normal variables $Z_j$,
+and put $Y_i=|S_{m-i}|-(|S_i|+|S_{i+1}|)/2$ for $1\le i<m$.
+\begin{theorem}
+For uniform strings, or uniform positive $n$-digit integers, as $n\to\infty$
+with $B$ fixed, each $t\mid L$ satisfies
+\[
+ \Pr(T\mid t)=D_{B,t} n^{-d_t/2}+O_B(n^{-(d_t+1)/2}),\qquad
+ D_{B,t}=\frac{(B/\pi)^{d_t/2}}{\sqrt{\prod_{O\in\mathcal O_t}|O|}}
+ \E\exp(-2\norm{\Pi_tY}^2).
+\]
+Here $T\mid t$ denotes divisibility. The same expansion holds for $\Pr(T=t)$.
+Also $\Pr(T\nmid L)=O_B(e^{-c_B n})$ for some $c_B>0$.
+\end{theorem}
+Write $\mu=n/B$, $\delta_j=N_j-\mu$ and let $L_i,R_i$ be the sums of
+the lowest and highest $i$ centered counts, respectively, starting with
+$L_0=R_0=0$. Set $w_i=L_i-R_i$. Call the input central when
+$|L_i|,|R_i|<\mu/4$ for $1\le i\le m$. Each uncentered sum is binomial,
+so Hoeffding's inequality and a union bound give exponentially small
+probability of failure. Conditioning on a nonzero leading digit increases
+that bound by at most $B/(B-1)$.
+
+\begin{lemma}
+For central inputs the first output has $g_i$ copies of each digit $i,M-i$
+for $0\le i<m$, plus $z=|w_m|$ additional copies of $M$. For $1\le i<m$,
+\begin{equation}\label{counts}
+ g_{P(i)}=\mu+\frac{\delta_i+\delta_{M-i}}2+
+ |w_{m-i}|-\frac{|w_i|+|w_{i+1}|}2 .
+\end{equation}
+Each later step sends the count at $i$ to $P(i)$ and preserves $z$.
+\end{lemma}
+\begin{proof}
+Align the sorted strings. The positive gaps of size $M-2i$ occupy the
+overlap of two blocks with left endpoints $i\mu+L_i,i\mu+R_i$ and
+analogous right endpoints at $i+1$. The length is
+$\mu+\min(L_{i+1},R_{i+1})-\max(L_i,R_i)>\mu/2$.
+The boundaries are separated, so each interior mismatch at $j$ contributes
+$|w_j|$ gaps of size $B-2j$. The middle has $z$ zero gaps.
+
+For each positive gap $a$ the mirrored negative gap ordinarily gives
+$M-a$ after borrowing. The rightmost column gives $B-M=1$ instead of
+zero and the last positive column gives zero instead of one. These
+changes cancel in the histogram. Each middle column gives $M$. The gap
+$M-2i$ and the even gap $2i$ belong to the same pair, giving
+\eqref{counts} by expanding the overlap. In particular $g_i>\mu/2>z$.
+
+In the resulting histogram the upper blocks start $z$ places later
+after the first block. The extreme overlap is $g_0$, the others are
+$g_i-z$, and every interior mismatch has length $z$. Each nonzero pair
+regains exactly $z$ via its even gap. The middle again has length $z$,
+so the argument repeats.
+\end{proof}
+\newpage
+\section{Proof of the probability formula}
+A histogram determines the next string and the string determines its
+histogram. Their eventual periods therefore agree. By the lemma, on the
+central event $T\mid t$ precisely when the entries of \eqref{counts}
+are constant on each orbit of $P^t$, since $P$ permutes those orbits.
+Choose a representative per orbit and subtract its entry from each other
+entry, giving $d=d_t$ contrasts.
+
+\paragraph{Integer coordinates.}
+Take the $B-1$ centered coordinates
+\[
+ w_1,\ldots,w_{m-1},\quad L_m,\quad\delta_1,\ldots,\delta_{m-1}.
+\]
+Before centering, use the lower-half total $H$ and raw lower counts in
+place of $L_m$ and the $\delta_i$. Recover $N_0$ by subtraction from $H$,
+set $w_m=2H-n$ and recover $N_{M-i}=N_i-(w_{i+1}-w_i)$ for $0\le i<m$.
+This integer inverse gives a unit lattice even at odd widths. At fixed
+first $m$ coordinates, the overlap for $i$ equals
+$N_i+\min(0,-w_{i+1})-\max(0,-w_i)$. Thus each nonrepresentative
+count can be replaced by its contrast with determinant one in absolute
+value. Zero contrasts determine a continuous piecewise linear graph in
+the remaining variables. Its slopes are bounded for fixed $B$.
+
+\paragraph{A local approximation.}
+Write $q=B-1$ and divide the centered coordinates by $\sqrt n$ to get $y$.
+Let $f$ be the Gaussian density in these coordinates induced by covariance
+$(I-J/B)/B$ on the digit counts, where $J$ denotes the all-ones matrix.
+For $\norm y\le n^{1/12}$, Stirling's formula gives mass
+\[
+ n^{-q/2}f(y)\left[1+O_B\big((1+\norm y^3)/\sqrt n\big)\right].
+\]
+Indeed, expanding $\sum_j N_j\log(N_j/\mu)$ gives quadratic term
+$B\sum_j\delta_j^2/(2n)$ and cubic remainder $O_B(\norm y^3/\sqrt n)$.
+Dropping $N_0$ gives covariance determinant $B^{-B}$, unchanged by the
+integer coordinate transformation. For a nonzero leading digit the mass
+is multiplied by $(1-N_0/n)/(1-1/B)$, within the indicated error.
+Outside the cutoff the total mass is $O_B(e^{-c n^{1/6}})$ by concentration.
+
+On the graph the free variables have mesh $n^{-1/2}$ in $q-d$ dimensions.
+Summation leaves $n^{-d/2}$ times the density of the limiting contrasts
+at zero. Indeed, the change to contrasts has unit Jacobian on each linear
+piece. On each mesh cell the oscillation of the restricted Gaussian is
+bounded by the mesh times a polynomial in the free radius times a decaying
+Gaussian, by the Lipschitz bound and the Gaussian gradient. This applies
+also across folds. Integration gives relative error $O_B(n^{-1/2})$,
+including the Stirling remainder. The cutoff lies inside the central
+region for large $n$.
+
+\newpage
+\paragraph{Density at zero.}
+In the limiting Gaussian law the complementary differences are independent
+with variance $2/B$ and independent of the complementary averages, whose
+covariance is $(I-J/m)/(2B)$. Hence the scaled $w_i$ have limit
+$\sqrt{2/B}\,S_i$. Conditional on $S$, the contrasts in an orbit of size
+$\ell>1$ have mean $\sqrt{2/B}$ times the corresponding contrasts of $Y$
+and covariance $(I+J)/(2B)$ of dimension $\ell-1$. Its determinant is
+$\ell/(2B)^{\ell-1}$ and its inverse is $2B(I-J/\ell)$. Distinct orbits
+have independent contrasts. Multiplying their densities at zero and
+averaging over $S$ gives $D_{B,t}$. For a proper divisor $s$ of $t$ the
+orbit of 1 under $P$ splits into $s$ instead of $t$ parts under the
+respective powers, so $d_s>d_t$. Removing such periods costs at most the
+stated error. The central event implies $T\mid L$, completing the proof.
+\hfill$\square$
+
+\section{Which bases give an inverse-length probability?}
+For $t\mid L$, $t<L$, put $a=\gcd(M,2^t-1)$ and $b=\gcd(M,2^t+1)$.
+Fixed labels solve either congruence $2^t i\equiv\pm i\pmod M$.
+The solution sets meet only at zero, so identifying signs gives $(a+b)/2$
+fixed labels including zero. Each moved cycle contributes at least half
+its size to the rank. Thus
+\[
+ d_t\ge (M+1-a-b)/4\ge M/6-1/2\qquad(M\ge9).
+\]
+Indeed $a,b$ are coprime proper odd divisors with $ab\le M$. If one is
+1 the other is at most $M/3$. Otherwise $x=\min(a,b)$ lies between 3
+and $\sqrt M$, where $x+M/x$ is decreasing, giving $a+b\le3+M/3$.
+
+The smallest rank among proper divisors controls $\Pr(T<L)$, adding
+coefficients in case of ties. Rank two requires $M\le15$. Direct iteration
+of $P$ gives the following complete check of the remaining bases.
+\begin{center}
+\begin{tabular}{lrrrrrr}\toprule
+$B$&6&8&10&12&14&16\\
+$L$&2&3&3&5&6&4\\
+Minimum rank&1&2&2&4&3&2\\
+Minimizing $t$&1&1&1&1&3&2\\\bottomrule
+\end{tabular}
+\end{center}
+Thus only 8, 10 and 16 have a leading $1/n$ law for shorter periods.
+For decimal the constraints are $g_1=g_2=g_4$. For hexadecimal at
+$t=2$ they are $g_1=g_4$ and $g_2=g_7$. Both impose two equalities,
+but the former acts on one triple and the latter on two disjoint pairs.
+Hexadecimal fixed points alone have rank four. The common exponent
+does not imply any identity between the coefficients.
+
+\newpage
+\section{Numerical evaluation and checks}
+Write $Y=A|S|$ and let $F$ be the first difference matrix with diagonal
+1 and subdiagonal $-1$. For $x\ge0$, summing over the first sign and all
+subsequent sign changes gives the density of $|S|$ as
+\[
+ 2(2\pi)^{-m/2}e^{-\norm{Fx}^2/2}
+ \prod_{i=1}^{m-1}(1+e^{-2x_ix_{i+1}}).
+\]
+The expectation adds $4A^\top\Pi_t A$ to the precision $F^\top F$.
+We integrate by sequential conditional positive normals with scrambled
+Sobol points. For bases 6, 8 and 10 a separate calculation sums Gaussian
+orthant probabilities using ball arithmetic and, in dimension four,
+Murakami's spherical volume formula \cite{murakami}. In dimension five,
+expanding the product of the five sign indicators and using symmetry
+gives $p_5=(1-\sum p_2/2+\sum p_4)/2$, summing over coordinate subsets.
+
+\begin{center}
+\small
+\begin{tabular}{rrrrr@{\qquad}rrrrr}\toprule
+$B$&$L$&$t$&$d_t/2$&$D_{B,t}$&$B$&$L$&$t$&$d_t/2$&$D_{B,t}$\\\midrule
+6&2&1&0.5&0.494645&22&6&3&1.5&0.56030\\
+8&3&1&1&0.419976&24&11&1&5&28.777\\
+10&3&1&1&0.499827&26&10&5&3&0.93916\\
+12&5&1&2&0.62124&28&9&3&3&2.0865\\
+14&6&3&1.5&0.39965&30&14&7&3.5&1.5020\\
+16&4&2&1&0.500318&32&5&1&6&76.962\\
+18&4&2&2&0.47549&34&5&1&6&105.84\\
+20&9&3&3&1.0484&36&12&6&3&1.5301\\\bottomrule
+\end{tabular}\\[4pt]
+Leading terms for $\Pr(T<L)$. Coefficients are numerical approximations.
+\end{center}
+The decimal estimate is $0.4998273705$. For hexadecimal $t=2$, 64
+independent scrambles of $2^{20}$ points give $0.5003179$ with estimated
+standard error $0.0000014$. Other tabulated Sobol estimates use 16
+scrambles of $2^{16}$ points. Replicate errors measure numerical variation
+only. They give no bound on finite-width corrections. The accompanying
+code checks 500 near-balanced histograms per base against direct subtraction
+and records all 32 proper-divisor cases. These checks cover the structural
+reduction. Independent review of the local probability argument and a
+broader literature comparison remain open.
+
+\newpage
+\section*{Contributions and research provenance}
+\textbf{Panayiotis Savva (GitHub @psavva)} initiated the project and
+directed its research questions, hypotheses and experimental design.
+He proposed investigating three-cycle dominance over increasing widths,
+varying the base and seeking a general relation between base, digit
+length and period. He also proposed studying powers of two plus one,
+Fourier analysis, Chebyshev polynomials and phase space.
+
+Savva proposed testing ascending and descending strings containing
+every decimal digit, repeating digits up to a million times, rotating
+the digit range and perturbing balanced counts by all 90 directed
+single substitutions. He extended the question to simultaneous
+substitutions and the probability of reaching a fixed point.
+
+The question central to this paper arose when Savva proposed removing the
+balanced starting condition and deriving the coefficient for unrestricted
+random strings. He asked why the decimal coefficient lies close to one
+half, proposed a geometric investigation across even bases 6 through 36
+and asked whether decimal and hexadecimal share a geometric duality.
+The results here address the shared exponent. An exact relationship
+between the two coefficients remains open in this investigation.
+
+These statements document contributions within this project. The
+Kaprekar operation and the underlying modular description of symmetric
+cycles predate this study. Several exploratory questions above fall
+outside the scope of the present theorem.
+
+\subsection*{AI use and verification status}
+OpenAI ChatGPT contributed substantially to the mathematical development,
+including the proposed histogram reduction, lattice argument, Gaussian
+integral and rank classification. It generated research code, carried out
+numerical calculations, assisted interpretation and drafted this paper.
+The manuscript and repository were assembled on 19 December 2026
+(Cyprus local date) using OpenAI Codex based on GPT-6 in ChatGPT Work Mode.
+The even-base and duality notes bear the same date.
+
+The exact model snapshots for earlier exchanges, per-turn thinking levels,
+sampling parameters and individual exploratory timestamps could not be
+verified. The accompanying contribution log distinguishes computational
+seeds from unavailable model settings. The manuscript awaits independent
+human verification of the arguments, numerical methods and prior work.
+No priority claim is made.
+
+\begin{thebibliography}{3}\small
+\bibitem{kay} A. Kay and K. Downes-Ward, Fixed points and cycles of the Kaprekar
+transformation: 2. Even bases (2024). \url{https://arxiv.org/abs/2408.12257}
+\bibitem{dahl} C. D. Dahl, Information funnels and multiscale gap-space dynamics in
+Kaprekar's routine (2025). \url{https://arxiv.org/abs/2512.05124}
+\bibitem{murakami} J. Murakami, The volume formulas for a spherical tetrahedron
+(2011 revision). \url{https://arxiv.org/abs/1011.2584}
+\end{thebibliography}
+\end{document}
