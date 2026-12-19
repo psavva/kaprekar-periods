@@ -1,0 +1,5 @@
+# python ldp_hit.py BASE 300; upper bounds on the rate (non-convex search). Decimal and base 6 are reproduced across runs; bases 8 and 16 vary between runs (see paper Section 7).
+B=6 t=1: I_hit = 0.010060 (= 1.79 I_B), 1/I_hit = 99; clipping steps 2; final pair counts*B = [0.8948, 0.8421, 0.8421] z*B = 0.8421; q*B = [1.1403, 1.1403, 1.1404, 0.8421, 0.8421, 0.8948]
+B=8 t=1: I_hit = 0.004615 (= 1.69 I_B), 1/I_hit = 217; clipping steps 3; final pair counts*B = [0.943, 0.8945, 0.8945, 0.8945] z*B = 0.7472; q*B = [0.943, 0.8884, 0.8945, 0.9005, 1.0621, 1.1145, 1.1162, 1.0809]
+B=10 t=1: I_hit = 0.004114 (= 2.54 I_B), 1/I_hit = 243; clipping steps 4; final pair counts*B = [0.9247, 0.9038, 0.9038, 0.9121, 0.9038] z*B = 0.9038; q*B = [1.0903, 1.0904, 1.0904, 1.0904, 1.0904, 0.9121, 0.8996, 0.8996, 0.9121, 0.9247]
+B=16 t=2: I_hit = 0.001921 (= 3.38 I_B), 1/I_hit = 520; clipping steps 16; final pair counts*B = [0.9898, 0.9242, 0.9242, 0.9105, 0.9242, 1.0097, 0.938, 0.9242] z*B = 0.9105; q*B = [1.0627, 1.0728, 1.0928, 1.0442, 1.0608, 1.0519, 1.0603, 1.0238, 0.9336, 0.9355, 0.9341, 0.9246, 0.9396, 0.9549, 0.9185, 0.9898]

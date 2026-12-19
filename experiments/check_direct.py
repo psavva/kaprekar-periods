@@ -3,7 +3,7 @@ kstep.c (ckstep.py), for bases 2 to 36 and degenerate inputs. Fixed seed;
 inputs use integer operations only, so the output is platform independent.
 Build first: cc -O2 -shared -fPIC -o libkstep.so kstep.c"""
 import numpy as np
-import kstep, ckstep
+import kstep, ckstep, fluid
 
 
 def brute(c):
@@ -45,3 +45,20 @@ for B in range(2, 37):
         assert (ckstep.steps(np.array(H[:-1])) == np.array(H[1:])).all()
         nsteps += 5
 print('steps agree', nsteps, 'periods agree', nper)
+
+# overlap formula (fluid.py) on symmetric states: exact unless z equals a
+# distance between two block boundaries, where it is off by a few digits
+exact = ties = worst = 0
+for B in range(6, 37, 2):
+    m = B // 2
+    for _ in range(400):
+        c = rng.integers(1, 60, m); z = int(rng.integers(0, 300))
+        h = np.r_[c, c[::-1]]; h[-1] += z
+        e = np.array(kstep.step(tuple(int(x) for x in h)))
+        f = fluid.step(c.astype(float), float(z))
+        edges = np.r_[0, np.cumsum(np.r_[c, c[::-1]])]
+        if z in set((edges[:, None] - edges[None, :]).ravel().tolist()):
+            ties += 1; worst = max(worst, int(np.abs(e - f).max()))
+        else:
+            assert np.array_equal(e, f), (B, c, z); exact += 1
+print('overlap formula exact', exact, 'tie cases', ties, 'max tie error', worst)

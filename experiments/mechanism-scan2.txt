@@ -1,0 +1,8 @@
+B=6 n=300 samples=1.28e+09 t=1: n^0.5P(hit, not F) = 0.4951 +- 0.0001  n^0.5P(hit, F) = 0.0022  P(F) = 6.489e-02  P(hit | F) = 1.944e-03
+B=6 n=400 samples=1.28e+09 t=1: n^0.5P(hit, not F) = 0.4963 +- 0.0001  n^0.5P(hit, F) = 0.0004  P(F) = 3.305e-02  P(hit | F) = 6.576e-04
+B=6 n=500 samples=1.28e+09 t=1: n^0.5P(hit, not F) = 0.4965 +- 0.0001  n^0.5P(hit, F) = 0.0001  P(F) = 1.727e-02  P(hit | F) = 2.406e-04
+B=6 n=600 samples=1.28e+09 t=1: n^0.5P(hit, not F) = 0.4967 +- 0.0001  n^0.5P(hit, F) = 0.0000  P(F) = 9.178e-03  P(hit | F) = 9.150e-05
+B=8 n=500 samples=1.28e+09 t=1: n^1P(hit, not F) = 0.4219 +- 0.0004  n^1P(hit, F) = 0.0598  P(F) = 8.928e-02  P(hit | F) = 1.340e-03
+B=8 n=750 samples=1.28e+09 t=1: n^1P(hit, not F) = 0.4222 +- 0.0005  n^1P(hit, F) = 0.0156  P(F) = 3.902e-02  P(hit | F) = 5.316e-04
+B=8 n=1000 samples=1.28e+09 t=1: n^1P(hit, not F) = 0.4209 +- 0.0006  n^1P(hit, F) = 0.0040  P(F) = 1.779e-02  P(hit | F) = 2.241e-04
+B=8 n=1250 samples=1.28e+09 t=1: n^1P(hit, not F) = 0.4215 +- 0.0006  n^1P(hit, F) = 0.0011  P(F) = 8.295e-03  P(hit | F) = 1.027e-04
