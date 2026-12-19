@@ -22,5 +22,5 @@ if __name__ == '__main__':
         if (B, n, 0, k) in done: continue
         c = run(B, n, k)
         with open(path, 'a') as f:
-            csv.writer(f).writerow([B, n, 0, k, 20261219, json.dumps(c)])
+            csv.writer(f, lineterminator='\n').writerow([B, n, 0, k, 20261219, json.dumps(c)])
         print(B, n, k, c, flush=True)

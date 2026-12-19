@@ -64,5 +64,5 @@ if __name__ == '__main__':
     a.add_argument('--seed', type=int, default=20261219)
     o = a.parse_args()
     c = run(o.base, o.n, o.samples, o.positive, o.workers, o.seed)
-    csv.writer(sys.stdout).writerow([o.base, o.n, int(o.positive), o.samples, o.seed, json.dumps(c)])
+    csv.writer(sys.stdout, lineterminator='\n').writerow([o.base, o.n, int(o.positive), o.samples, o.seed, json.dumps(c)])
     sys.stdout.flush()
